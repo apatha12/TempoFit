@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a21">
+  <meta name="description" content="A thoughtful training planner and local-first workout journal. Build a plan, log sessions, and see your consistency add up.">
+  <title>TempoFit — Train with intention</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="TempoFit home"><span class="brand-mark"><i></i><i></i><i></i></span><span>tempo<span class="brand-light">fit</span></span></a>
+      <div class="nav-label">YOUR SPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-item" data-view="plan"><span class="nav-icon">⌁</span>My plan</button>
+        <button class="nav-item" data-view="progress"><span class="nav-icon">↗</span>Progress</button>
+        <button class="nav-item" data-view="history"><span class="nav-icon">◷</span>Workout log</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="weekly-mini">
+          <div class="mini-title"><span>This week</span><span class="week-dot"></span></div>
+          <div class="mini-number"><b id="side-count">0</b><span>/ <i id="side-goal">6</i> sessions</span></div>
+          <div class="mini-track"><span id="side-progress"></span></div>
+          <p id="side-nudge">Your next session is waiting.</p>
+        </div>
+        <button class="profile-chip" data-action="settings"><span class="avatar">A</span><span><b>Athlete profile</b><small id="sidebar-profile">Advanced · Strength</small></span><span class="profile-chevron">⌄</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>Training</span><span class="crumb-slash">/</span><b id="view-label">Overview</b></div>
+        <div class="top-actions"><span class="today-label" id="today-label"></span><button class="icon-button" title="Settings" aria-label="Settings" data-action="settings">⚙</button><div class="top-avatar">A</div></div>
+      </header>
+      <section class="content" id="view-root" aria-live="polite"></section>
+      <footer>Train at your pace. TempoFit stores your journal in this browser. <button data-action="privacy">Privacy &amp; safety</button></footer>
+    </main>
+  </div>
+
+  <dialog id="setup-dialog" class="modal">
+    <form method="dialog" id="setup-form">
+      <div class="modal-top"><div><span class="eyebrow">YOUR STARTING POINT</span><h2>Make this plan yours.</h2><p>Choose a sensible starting point. You can adjust it any time.</p></div><button class="close-button" value="cancel" aria-label="Close">×</button></div>
+      <div class="form-grid">
+        <label class="field"><span>Primary goal</span><select id="goal"><option value="strength">Get stronger</option><option value="muscle">Build muscle</option><option value="fitness">General fitness</option><option value="endurance">Build endurance</option></select></label>
+        <label class="field"><span>Experience</span><select id="level"><option value="beginner">New to training</option><option value="intermediate">Some experience</option><option value="advanced">Experienced</option></select></label>
+        <label class="field"><span>Days available</span><select id="days"><option value="2">2 days per week</option><option value="3">3 days per week</option><option value="4">4 days per week</option><option value="5">5 days per week</option><option value="6">6 days per week</option></select></label>
+        <label class="field"><span>Equipment</span><select id="equipment"><option value="full">Full gym</option><option value="dumbbells">Dumbbells</option><option value="bands">Resistance bands</option><option value="bodyweight">Bodyweight</option></select></label>
+        <label class="field"><span>Weekly workout target</span><select id="target"><option value="2">2 sessions</option><option value="3">3 sessions</option><option value="4">4 sessions</option><option value="5">5 sessions</option><option value="6">6 sessions</option></select></label>
+        <label class="field"><span>Session length</span><select id="duration"><option value="30">About 30 minutes</option><option value="45">About 45 minutes</option><option value="60">About 60 minutes</option><option value="75">About 75 minutes</option></select></label>
+      </div>
+      <div class="form-note"><span>✳</span><span>This is general fitness information, not medical care. Choose movements that feel appropriate for you and stop if you feel sharp pain.</span></div>
+      <div class="modal-actions"><button class="button button-quiet" value="cancel">Cancel</button><button class="button button-primary" id="save-profile" value="default">Save my plan <span>→</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog id="workout-dialog" class="modal workout-modal">
+    <form method="dialog" id="workout-form">
+      <div class="modal-top"><div><span class="eyebrow">SESSION IN PROGRESS</span><h2 id="workout-title">Workout</h2><p id="workout-subtitle">One set at a time.</p></div><button class="close-button" value="cancel" aria-label="Close">×</button></div>
+      <div class="session-progress"><span id="set-progress"></span></div>
+      <div id="exercise-log" class="exercise-log"></div>
+      <label class="field notes-field"><span>Session note <small>(optional)</small></span><textarea id="session-note" rows="2" placeholder="Energy, a win, or something to remember next time…"></textarea></label>
+      <div class="modal-actions"><button class="button button-quiet" value="cancel">Save for later</button><button class="button button-primary" id="finish-workout" value="default">Finish session <span>✓</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog id="movement-dialog" class="modal movement-modal"><form method="dialog" id="movement-form"><div class="modal-top"><div><span class="eyebrow">MOVE YOUR WAY</span><h2>Log some movement.</h2><p>Walk, ride, play, stretch—record the activity that felt right today.</p></div><button class="close-button" value="cancel" aria-label="Close">×</button></div><div class="form-grid"><label class="field"><span>Minutes</span><input id="movement-minutes" type="number" min="1" max="300" step="1" value="30" required></label><label class="field"><span>Activity</span><input id="movement-activity" type="text" maxlength="80" placeholder="Walk, tennis, yoga…" value="Walk"></label></div><div class="modal-actions"><button class="button button-quiet" value="cancel">Cancel</button><button class="button button-primary" id="save-movement" value="default">Save activity <span>✓</span></button></div></form></dialog>
+
+  <dialog id="info-dialog" class="modal info-modal"><form method="dialog"><div class="modal-top"><div><span class="eyebrow">TEMPOFIT NOTES</span><h2 id="info-title">Privacy &amp; safety</h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div><div id="info-body" class="info-body"></div><div class="modal-actions"><button class="button button-primary" value="default">Got it</button></div></form></dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
