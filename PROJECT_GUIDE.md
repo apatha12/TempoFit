@@ -158,3 +158,8 @@ Possible extensions: a user-approved calendar schedule; a weekly plan adherence 
 ---
 
 **Portfolio honesty note:** TempoFit demonstrates frontend engineering, deterministic planning logic, state management, responsive UI design, testing, privacy trade-offs, and data export. It is not an AI-agent project. The README and LinkedIn copy should make that distinction clear.
+
+
+## Deployment and observed smoke test (December 17, 2026)
+
+The public repository is https://github.com/apatha12/TempoFit and the Render demo is https://tempofit-demo.onrender.com. The hosted app was checked for profile edits and four-day dumbbell plan generation; set, load and note logging; weekly goal progress and workout history; activity-minute tracking; JSON export; and confirmed clearing of temporary test data. These flows worked as expected. The temporary entries were cleared after testing. The narrow-phone layout was not visually verified. Local JavaScript syntax validation and all five Python static project checks passed. These checks do not evaluate clinical suitability or workout outcomes.
